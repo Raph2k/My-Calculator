@@ -1,0 +1,182 @@
+/* =========================
+   THEME COLORS
+========================= */
+:root {
+    --bg: #eef3f6;
+    --card: rgba(255, 255, 255, 0.7);
+    --key: #f1f3f7;
+    --accent: #0ea5e9;
+    --danger: #ef4444;
+    --text: #111827;
+    --muted: #6b7280;
+    --radius: 20px;
+    --shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+[data-theme="dark"] {
+    --bg1: #0e1525;
+    --card: rgba(255,255,255,0.05);
+    --key: #1a2333;
+    --accent: #38bdf8;
+    --danger: #fb7185;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --shadow: 0 10px 35px rgba(0,0,0,0.5);
+}
+
+/* =========================
+   GLOBAL
+========================= */
+*{box-sizing: border-box;}
+body {
+    margin: 0;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'inter', sans-serif;
+    padding: 20px;
+}
+
+.calc-wrap {
+    width: 420px;
+    max-width: 100%;
+    background: var(--card);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* =========================
+   HEADER + THEME TOGGLE
+========================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--text);
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.theme-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--key);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+}
+
+.theme-btn:hover {transform: scale(1.06);}
+.theme-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--text);
+}
+
+/* =========================
+   DISPLAY AREA
+========================= */
+.display {
+    background: var(--key);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    font-family:'JetBrains Mono', monospace;
+}
+
+.expression {
+    font-size: 16px;
+    min-height: 22px;
+    color: var(--muted);
+    word-break: break-all;
+}
+
+.result {
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 6px;
+    min-height: 38px;
+}
+
+/* =========================
+   BUTTON GRID
+========================= */
+.pad {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(4,1fr);
+}
+
+button.key {
+    padding: 18px;
+    border: 0;
+    border-radius: var(--radius);
+    font-size: 20px;
+    cursor: pointer;
+    background: var(--key);
+    color: var(--text);
+    font-weight: 600;
+    transition: transform .08s, background .2s;
+}
+
+button.key:active {
+    transform: scale(.97);
+}
+
+button.op {
+    background: var(--accent);
+    color: white;
+}
+
+button.danger {
+    background: var(--danger);
+    color: white;
+}
+
+button.wide {
+    grid-column: 2;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+@media (max-width: 480px) {
+    .calc-wrap {
+        padding: 16px;
+    }
+
+    button.key {
+        padding: 16px;
+        font-size: 18px;
+    }
+
+    .result {
+        font-size: 32px;
+    }
+
+    .expression {
+        font-size: 14px;
+    }
+}
